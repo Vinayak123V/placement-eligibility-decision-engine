@@ -16,9 +16,18 @@ public class Main {
 
         System.out.print("Enter Graduation Year: ");
         int graduationYear = scanner.nextInt();
+        scanner.nextLine(); // consume leftover newline
 
-        Candidate candidate = new Candidate(name, percentage, backlogs, graduationYear);
-        Job job = new Job("Infosys", "Java Developer", 65.0, 0, 2026);
+        System.out.print("Enter your Skills: ");
+        String skillsInput = scanner.nextLine().trim();
+        String[] skills = skillsInput.isEmpty() ? new String[0] : skillsInput.split("\\s+");
+
+        Candidate candidate = new Candidate(name, percentage, backlogs, graduationYear, skills);
+        String[] requiredSkills = {
+                "Java", "SQL"
+
+        };
+        Job job = new Job("Infosys", "Java Developer", 65.0, 0, 2026, requiredSkills);
 
         // Display formatted output
         System.out.println();
