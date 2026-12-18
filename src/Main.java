@@ -20,12 +20,6 @@ public class Main {
         Candidate candidate = new Candidate(name, percentage, backlogs, graduationYear);
         Job job = new Job("Infosys", "Java Developer", 65.0, 0, 2026);
 
-        // Evaluate criteria
-        boolean percentagePass = candidate.getPercentage() >= job.getMinimumPercentage();
-        boolean backlogPass = candidate.getBacklogs() <= job.getMaximumBacklogs();
-        boolean yearPass = candidate.getGraduationYear() == job.getRequiredGraduationYear();
-        boolean eligible = percentagePass && backlogPass && yearPass;
-
         // Display formatted output
         System.out.println();
         System.out.println("====================================");
@@ -36,10 +30,9 @@ public class Main {
         System.out.println("Company   : " + job.getCompany());
         System.out.println("Role      : " + job.getRole());
         System.out.println();
-        System.out.println("Percentage      : " + (percentagePass ? "PASS" : "FAIL"));
-        System.out.println("Backlogs        : " + (backlogPass ? "PASS" : "FAIL"));
-        System.out.println("Graduation Year : " + (yearPass ? "PASS" : "FAIL"));
-        System.out.println();
+
+        EligibilityChecker e = new EligibilityChecker();
+        boolean eligible = e.evaluate(candidate, job);
         System.out.println("Final Result : " + (eligible ? "ELIGIBLE" : "NOT ELIGIBLE"));
         System.out.println("====================================");
 
